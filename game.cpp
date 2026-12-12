@@ -339,4 +339,3 @@ bool pakaiCamp(Player &p) {
     cout << "Camp dipakai. HP dan energy pulih penuh. Sisa camp: " << p.campTersisa << "\n";
     return true;
 }
-

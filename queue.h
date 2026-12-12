@@ -24,6 +24,4 @@ void tampilAntrean(QueueMonster q);                // O(n), dari depan ke belaka
 // ---- Operasi pendukung ----
 void kosongkanQueue(QueueMonster &q);              // O(n), dequeue sampai kosong
 
-
-
 #endif // QUEUE_H_INCLUDED

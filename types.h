@@ -68,5 +68,4 @@ const int BOBOT_SLIME  = 30;
 const int BOBOT_OGRE   = 10;
 const int BOBOT_DRAKE  = 5;
 
-
 #endif // TYPES_H_INCLUDED

@@ -41,5 +41,4 @@ bool selesaikanStage(Graph &g, Player &p, int id);
 bool cekGameOver(Graph &g, Player p);
 void hapusGraph(Graph &g);
 
-
 #endif // GRAPH_H_INCLUDED

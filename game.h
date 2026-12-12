@@ -51,5 +51,4 @@ void tambahEnergi(Player &p, int jumlah);         // tidak melewati energiMaks
 bool kurangiEnergi(Player &p, int biaya);         // false (tanpa perubahan) jika energi kurang
 bool pakaiCamp(Player &p);                        // pulihkan energi dan HP penuh; false jika jatah habis
 
-
 #endif // GAME_H_INCLUDED
