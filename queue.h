@@ -1,3 +1,4 @@
+
 #ifndef QUEUE_H_INCLUDED
 #define QUEUE_H_INCLUDED
 
@@ -9,19 +10,16 @@ struct NodeMonster {
 };
 
 struct QueueMonster {
-    NodeMonster *head;   // depan: monster yang dilawan berikutnya
-    NodeMonster *tail;   // belakang: tempat enqueue
+    NodeMonster *head;
+    NodeMonster *tail;
     int jumlah;
 };
 
-// ---- Operasi primitif ----
-void initQueue(QueueMonster &q);                   // O(1)
-bool isEmptyQueue(QueueMonster q);                 // O(1)
-void enqueue(QueueMonster &q, Monster m);          // O(1)
-bool dequeue(QueueMonster &q, Monster &keluar);    // O(1), false jika kosong
-void tampilAntrean(QueueMonster q);                // O(n), dari depan ke belakang
+void initQueue(QueueMonster &q);
+bool isEmptyQueue(QueueMonster q);
+void enqueue(QueueMonster &q, Monster m);
+bool dequeue(QueueMonster &q, Monster &keluar);
+void tampilAntrean(QueueMonster q);
+void kosongkanQueue(QueueMonster &q);
 
-// ---- Operasi pendukung ----
-void kosongkanQueue(QueueMonster &q);              // O(n), dequeue sampai kosong
-
-#endif // QUEUE_H_INCLUDED
+#endif
