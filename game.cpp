@@ -1,13 +1,8 @@
-// game.cpp - Implementasi inti game (Stage Wave + progres pemain)
 #include <iostream>
 #include <cstdlib>
 #include "game.h"
-
 using namespace std;
 
-// ---------------------------------------------------------------
-// Setup & util
-// ---------------------------------------------------------------
 void initPlayer(Player &p) {
     p.level = 1;
     p.exp = 0;
@@ -28,13 +23,13 @@ bool bacaInt(string prompt, int &hasil) {
         cout << prompt;
         cin >> hasil;
         if (!cin.fail()) {
-            return true;               // berhasil membaca angka
+            return true;               
         }
         if (cin.eof()) {
-            return false;              // input sudah habis
+            return false;              
         }
-        cin.clear();                   // bukan angka: bersihkan status error
-        cin.ignore(1000, '\n');        // buang sisa ketikan di baris itu
+        cin.clear();                   
+        cin.ignore(1000, '\n');       
         cout << "Input harus angka.\n";
     }
 }
@@ -59,14 +54,12 @@ void tampilStatus(Player p) {
     }
 }
 
-// ---------------------------------------------------------------
-// Combat elemen
-// ---------------------------------------------------------------
+
 int damageSenjata(Weapon w) {
     return w.damageDasar + DMG_PER_LEVEL_SNJ * (w.level - 1);
 }
 
-// true jika elemen a mengalahkan elemen b: Api > Tanah > Air > Api
+
 bool unggul(Elemen a, Elemen b) {
     if (a == API && b == TANAH) {
         return true;
@@ -83,12 +76,12 @@ bool unggul(Elemen a, Elemen b) {
 int hitungDamage(Weapon w, Elemen target) {
     int d = damageSenjata(w);
     if (unggul(w.elemen, target)) {
-        d = d * 3 / 2;                 // 1,5 kali (bilangan bulat, dibulatkan ke bawah)
+        d = d * 3 / 2;                
     } else if (unggul(target, w.elemen)) {
-        d = d / 2;                     // 0,5 kali
+        d = d / 2;                     
     }
     if (d < 1) {
-        d = 1;                         // damage minimal 1
+        d = 1;                         
     }
     return d;
 }
@@ -101,15 +94,10 @@ void tukarSenjata(Player &p) {
     }
 }
 
-// ---------------------------------------------------------------
-// Stage Wave
-// ---------------------------------------------------------------
 
-// Bobot dipakai sebagai lebar rentang angka acak. Total bobot = 115, sehingga
-// angka 0..39 Goblin, 40..69 Imp, 70..99 Slime Air, 100..109 Ogre, 110..114 Fire Drake.
 Monster buatMonsterAcak(int tingkat) {
     int total = BOBOT_GOBLIN + BOBOT_IMP + BOBOT_SLIME + BOBOT_OGRE + BOBOT_DRAKE;
-    int r = rand() % total;            // angka acak dari 0 sampai total-1
+    int r = rand() % total;            
     Monster m;
     if (r < BOBOT_GOBLIN) {
         m = buatMonster("Goblin", TANAH, 30, 5, BOBOT_GOBLIN);
@@ -133,19 +121,19 @@ Monster buatBoss(int tingkat) {
 }
 
 void spawnWave(QueueMonster &q, int tingkat, bool adaBoss) {
-    int n = WAVE_MIN + rand() % (WAVE_MAKS - WAVE_MIN + 1);   // 3 sampai 6 monster
+    int n = WAVE_MIN + rand() % (WAVE_MAKS - WAVE_MIN + 1);   
     for (int i = 0; i < n; i++) {
         enqueue(q, buatMonsterAcak(tingkat));
     }
     if (adaBoss) {
-        enqueue(q, buatBoss(tingkat));  // boss selalu paling belakang
+        enqueue(q, buatBoss(tingkat));  
     }
 }
 
 HasilLawan lawanMonsterBerikutnya(Player &p, QueueMonster &q, int tingkat, bool farming) {
     Monster m;
     if (!dequeue(q, m)) {
-        return LAWAN_MENANG;           // antrean kosong: tidak ada yang dilawan
+        return LAWAN_MENANG;           
     }
 
     Weapon w = p.senjata[p.aktif];
@@ -162,7 +150,6 @@ HasilLawan lawanMonsterBerikutnya(Player &p, QueueMonster &q, int tingkat, bool 
          << w.nama << " [" << namaElemen(w.elemen) << "] (" << ket
          << ", " << dmg << " dmg/serangan)\n";
 
-    // Bergiliran: pemain menyerang dulu, lalu monster membalas jika masih hidup.
     int hpAwal = p.hp;
     while (m.hp > 0 && p.hp > 0) {
         m.hp = m.hp - dmg;
@@ -202,7 +189,7 @@ HasilStage mulaiStageWave(Player &p, int tingkat, TipeStage tipe, bool farming) 
         cout << "\n1. Lawan monster depan  2. Tukar senjata  3. Lihat antrean  4. Status\n";
         int pil;
         if (!bacaInt("Pilihan: ", pil)) {
-            kosongkanQueue(q);         // input habis: batalkan tanpa hukuman
+            kosongkanQueue(q);         
             cout << "\nInput berakhir. Stage dibatalkan.\n";
             return STAGE_BATAL;
         }
@@ -226,9 +213,6 @@ HasilStage mulaiStageWave(Player &p, int tingkat, TipeStage tipe, bool farming) 
     return STAGE_MENANG;
 }
 
-// ---------------------------------------------------------------
-// Progres pemain
-// ---------------------------------------------------------------
 void pulihkanHP(Player &p, int jumlah) {
     p.hp = p.hp + jumlah;
     if (p.hp > p.hpMaks) {
@@ -238,7 +222,7 @@ void pulihkanHP(Player &p, int jumlah) {
 
 void tambahExp(Player &p, int exp) {
     if (p.level >= LEVEL_MAKS_PLAYER) {
-        p.exp = 0;                     // level maksimum: EXP tidak dipakai lagi
+        p.exp = 0;                     
         return;
     }
     p.exp = p.exp + exp;
@@ -247,12 +231,12 @@ void tambahExp(Player &p, int exp) {
         p.level++;
         p.hpMaks = p.hpMaks + NAIK_HP_MAKS;
         p.energiMaks = p.energiMaks + NAIK_ENERGI_MAKS;
-        p.hp = p.hpMaks;               // naik level memulihkan HP penuh
+        p.hp = p.hpMaks;               
         cout << "LEVEL UP! Level " << p.level << " | HP maks " << p.hpMaks
              << " | Energy maks " << p.energiMaks << "\n";
     }
     if (p.level >= LEVEL_MAKS_PLAYER) {
-        p.exp = 0;                     // sisa EXP dibuang saat mencapai level maksimum
+        p.exp = 0;                     
     }
 }
 
@@ -261,7 +245,7 @@ void prosesKillMonster(Player &p, int tingkat, bool farming) {
     pulihkanHP(p, p.hpMaks * PCT_HEAL_KILL / 100);
 
     bool orb = false;
-    if (rand() % 100 < PCT_ORB_CHANCE) {      // peluang 30%
+    if (rand() % 100 < PCT_ORB_CHANCE) {      
         orb = true;
         pulihkanHP(p, p.hpMaks * PCT_ORB_HEAL / 100);
     }
@@ -310,9 +294,6 @@ bool upgradeSenjata(Player &p, int indeks) {
     return true;
 }
 
-// ---------------------------------------------------------------
-// Energi & camp
-// ---------------------------------------------------------------
 void tambahEnergi(Player &p, int jumlah) {
     p.energi = p.energi + jumlah;
     if (p.energi > p.energiMaks) {
